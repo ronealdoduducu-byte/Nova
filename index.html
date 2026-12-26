@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070b16">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="NOVA">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/nova.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/nova.svg">
+<title>NOVA – Deine KI</title>
+<style>
+:root{color-scheme:dark;--bg:#070b16;--panel:#0d1527;--panel2:#111e35;--line:#1d3152;--blue:#35baff;--cyan:#76e3ff;--muted:#91a5c2;--white:#eff8ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#102d50 0%,var(--bg) 55%);color:var(--white);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+.app{max-width:760px;margin:auto;min-height:100dvh;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 14px env(safe-area-inset-bottom)}
+header{display:flex;align-items:center;justify-content:space-between;padding:15px 3px 8px}.brand{display:flex;align-items:center;gap:10px}.brand strong{font-size:20px;letter-spacing:3px}.brand small{display:block;color:var(--muted);font-size:11px;letter-spacing:1px}.orb-mini{width:37px;height:37px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e5ffff,#58d9ff 18%,#1475db 48%,#07142b 72%);box-shadow:0 0 20px #26aaff88}
+.iconbtn{border:1px solid var(--line);background:#101b30;color:var(--cyan);border-radius:13px;padding:10px 12px;font-size:18px}
+.hero{text-align:center;padding:12px 0 8px}.orb{width:116px;height:116px;margin:2px auto 10px;border-radius:50%;background:radial-gradient(circle at 35% 28%,#fff 0%,#a7f5ff 7%,#42caff 18%,#1476d9 42%,#092a5a 65%,#050d20 76%);box-shadow:0 0 22px #28bfff99,0 0 65px #0879ff55,inset -12px -15px 28px #020817;position:relative;animation:pulse 4s ease-in-out infinite}
+.orb:after{content:"";position:absolute;inset:-9px;border-radius:50%;border:1px solid #54d9ff55;box-shadow:0 0 22px #1caeff44}
+@keyframes pulse{50%{transform:scale(1.035);box-shadow:0 0 32px #28bfffbb,0 0 80px #0879ff77,inset -12px -15px 28px #020817}}
+.hero h1{font-size:27px;letter-spacing:5px;margin:0}.hero p{color:var(--muted);margin:5px 0 12px;font-size:13px}
+.tabs{display:flex;gap:8px;margin:4px 0 10px}.tab{flex:1;padding:11px;border:1px solid var(--line);border-radius:13px;background:#0b1425;color:var(--muted);font-weight:600}.tab.active{color:var(--cyan);border-color:#2679b8;background:#102746}
+main{flex:1;display:flex;flex-direction:column;min-height:260px}.chat{display:flex;flex-direction:column;gap:12px;padding:10px 2px 18px;flex:1}.msg{max-width:88%;padding:12px 14px;border-radius:17px;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}.bot{align-self:flex-start;background:linear-gradient(145deg,#122541,#0d1a2e);border:1px solid #1b3d60;border-bottom-left-radius:5px}.user{align-self:flex-end;background:linear-gradient(135deg,#1265a5,#12447a);border:1px solid #238acb;border-bottom-right-radius:5px}.msg .who{font-size:10px;color:#8fdfff;letter-spacing:1px;margin-bottom:4px;font-weight:700}
+.composer{display:flex;gap:8px;padding:10px 0 12px;position:sticky;bottom:0;background:linear-gradient(transparent,var(--bg) 20%)}textarea{resize:none;min-height:48px;max-height:120px;flex:1;background:#0d182b;color:var(--white);border:1px solid #24446a;border-radius:16px;padding:13px;font:inherit;outline:none}textarea:focus{border-color:var(--blue)}.send{border:0;border-radius:15px;background:linear-gradient(135deg,#39caff,#1674d2);color:#001326;font-size:19px;font-weight:800;width:52px}
+.panel{display:none;background:#0d1729;border:1px solid var(--line);border-radius:18px;padding:16px;margin:8px 0 15px}.panel.show{display:block}.panel h2{margin:0 0 7px;font-size:18px}.panel p{color:var(--muted);font-size:13px;line-height:1.45}.panel textarea{width:100%;min-height:145px;margin:8px 0}.save{border:1px solid #2b80b8;background:#103458;color:#b9edff;border-radius:12px;padding:11px 15px;font-weight:700}.hint{font-size:11px;color:#7f95b2;margin-top:8px}
+.status{font-size:11px;color:#7f9dbb;text-align:center;padding:0 0 8px}
+@media(min-width:600px){.app{padding-left:24px;padding-right:24px}.hero{padding-top:22px}.orb{width:132px;height:132px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="brand"><div class="orb-mini"></div><div><strong>NOVA</strong><small>DEINE PERSÖNLICHE KI</small></div></div><button class="iconbtn" id="settingsBtn" aria-label="Regeln öffnen">⚙</button></header>
+<section class="hero"><div class="orb"></div><h1>NOVA</h1><p>Deine KI. Deine Regeln.</p></section>
+<div class="tabs"><button class="tab active" id="chatTab">✦ Chat</button><button class="tab" id="rulesTab">⚙ Meine Regeln</button></div>
+<section class="panel" id="rulesPanel"><h2>Deine persönlichen Regeln</h2><p>Schreibe hier, wie NOVA mit dir sprechen und arbeiten soll. Die Regeln werden auf diesem Gerät gespeichert und bei KI-Anfragen mitgesendet.</p><textarea id="rules" maxlength="5000" placeholder="Zum Beispiel: Sei freundlich, antworte auf Deutsch und erkläre schwierige Dinge einfach."></textarea><button class="save" id="saveRules">Regeln speichern</button><div class="hint" id="saveStatus">Noch nicht gespeichert</div></section>
+<main><div class="chat" id="chat" aria-live="polite"><div class="msg bot"><div class="who">NOVA</div>Hallo! Ich bin NOVA. 💙<br>Ich bin bereit, dir zu helfen. Was möchtest du heute machen?</div></div></main>
+<div class="composer"><textarea id="input" rows="1" placeholder="Schreib NOVA eine Nachricht…" aria-label="Nachricht"></textarea><button class="send" id="send" aria-label="Senden">➤</button></div>
+<div class="status" id="status">Bereit · Privater Modus ohne PIN</div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+let history=[];
+const starterRules="Sei freundlich und intelligent. Antworte ehrlich und erfinde keine Fakten. Beachte meine persönlichen Wünsche, soweit sie sicher und erlaubt sind. Wenn du etwas nicht weißt, sage es offen.";
+$("rules").value=localStorage.getItem("nova_rules") ?? starterRules;
+function switchTab(which){const rules=which==="rules";$("rulesPanel").classList.toggle("show",rules);$("chatTab").classList.toggle("active",!rules);$("rulesTab").classList.toggle("active",rules);$("input").placeholder=rules?"Regeln oben bearbeiten…":"Schreib NOVA eine Nachricht…";}
+$("chatTab").onclick=()=>switchTab("chat");$("rulesTab").onclick=()=>switchTab("rules");$("settingsBtn").onclick=()=>switchTab("rules");
+$("saveRules").onclick=()=>{localStorage.setItem("nova_rules",$("rules").value.trim());$("saveStatus").textContent="✓ Deine Regeln sind auf diesem Gerät gespeichert.";};
+function addMessage(role,text){const div=document.createElement("div");div.className="msg "+(role==="user"?"user":"bot");const who=document.createElement("div");who.className="who";who.textContent=role==="user"?"DU":"NOVA";div.append(who,document.createTextNode(text));$("chat").append(div);div.scrollIntoView({behavior:"smooth",block:"end"});}
+function demoAnswer(q){const s=q.toLowerCase();if(s.includes("regel"))return "Deine persönlichen Regeln findest du oben unter „Meine Regeln“. Dort kannst du sie jederzeit ändern. 💙";if(s.includes("wer bist"))return "Ich bin NOVA – deine freundliche und intelligente persönliche KI. Ich bin gerade im Demo-Modus.";return "Ich habe deine Nachricht erhalten: „"+q+"“\n\nDer Chat und deine persönlichen Regeln funktionieren bereits. Für echte KI-Antworten muss noch ein sicherer KI-Server mit API-Schlüssel verbunden werden. Die Einrichtung ist in der README beschrieben."; }
+async function send(){const q=$("input").value.trim();if(!q)return;$("input").value="";addMessage("user",q);history.push({role:"user",content:q});$("send").disabled=true;$("status").textContent="NOVA denkt nach…";try{const r=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:history,rules:$("rules").value})});const data=await r.json();if(!r.ok)throw new Error(data.error||"Server nicht erreichbar");addMessage("assistant",data.answer);history.push({role:"assistant",content:data.answer});}catch(e){addMessage("assistant",demoAnswer(q));$("status").textContent=e.message.includes("noch nicht eingerichtet")?"Demo-Modus · KI-Server noch nicht verbunden":"Demo-Modus · "+e.message;}finally{$("send").disabled=false;}}
+$("send").onclick=send;$("input").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();send();}});
+if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("/sw.js").catch(()=>{});
+</script>
+</body></html>

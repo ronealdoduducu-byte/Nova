@@ -1,0 +1,10 @@
+{
+  "name":"NOVA – Deine persönliche KI",
+  "short_name":"NOVA",
+  "start_url":"/",
+  "display":"standalone",
+  "background_color":"#070b16",
+  "theme_color":"#070b16",
+  "description":"Deine persönliche KI mit eigenen Regeln.",
+  "icons":[{"src":"/nova.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}
